@@ -1,0 +1,17 @@
+# Local secrets and hosting credentials
+config/config.local.php
+install.lock
+
+# Customer and admin uploads stay on the server
+uploads/gallery/*
+uploads/updates/*
+!uploads/gallery/.gitkeep
+!uploads/updates/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+.idea/
+.vscode/

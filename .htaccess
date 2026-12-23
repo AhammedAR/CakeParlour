@@ -1,0 +1,11 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^updates/?$ updates.php [L,QSA]
+  RewriteRule ^reviews/?$ reviews.php [L,QSA]
+  RewriteRule ^gallery/?$ gallery.php [L,QSA]
+  RewriteRule ^contact/?$ contact.php [L,QSA]
+  RewriteRule ^AdmintheCakeParlour/?$ AdmintheCakeParlour.php [L,QSA]
+</IfModule>
