@@ -36,10 +36,13 @@ $nav = [
       </span>
     </a>
     <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">
-      <span class="menu-toggle-bars" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
+      <span class="cake-menu" aria-hidden="true">
+        <span class="cake-candle"></span>
+        <span class="cake-flame"></span>
+        <span class="cake-tier cake-tier-top"></span>
+        <span class="cake-tier cake-tier-middle"></span>
+        <span class="cake-tier cake-tier-bottom"></span>
+        <span class="cake-plate"></span>
       </span>
     </button>
     <nav class="site-nav" id="site-navigation" aria-label="Primary">
