@@ -1,4 +1,44 @@
 (function () {
+  const menuToggle = document.querySelector('.menu-toggle');
+  const siteNav = document.getElementById('site-navigation');
+
+  if (menuToggle && siteNav) {
+    function setMenu(open) {
+      siteNav.classList.toggle('open', open);
+      menuToggle.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    }
+
+    menuToggle.addEventListener('click', function () {
+      setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    siteNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        setMenu(false);
+      });
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        setMenu(false);
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!siteNav.contains(event.target) && !menuToggle.contains(event.target)) {
+        setMenu(false);
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 768) {
+        setMenu(false);
+      }
+    });
+  }
+
   document.querySelectorAll('[data-open-modal]').forEach(function (button) {
     button.addEventListener('click', function () {
       const modal = document.getElementById(button.getAttribute('data-open-modal'));
@@ -73,8 +113,8 @@
   });
 
   document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
-    const slides = Array.from(carousel.querySelectorAll('.ig-slide'));
-    const dots = Array.from(carousel.querySelectorAll('.ig-dot'));
+    const slides = Array.from(carousel.querySelectorAll('.bake-slide'));
+    const dots = Array.from(carousel.querySelectorAll('.bake-dot'));
     let index = 0;
 
     function show(next) {

@@ -36,7 +36,7 @@ require __DIR__ . '/includes/header.php';
   <form class="auth-card" method="post">
     <img class="auth-logo" src="<?= e(logo_url()) ?>" alt="<?= e(SITE_NAME) ?>">
     <h1><?= e(SITE_NAME) ?></h1>
-    <p class="lead">Log in to post a review, share a gallery photo, or open Updates.</p>
+    <p class="lead">Sign in with WhatsApp.</p>
     <?php foreach ($errors as $error): ?>
       <div class="flash flash-error"><?= e($error) ?></div>
     <?php endforeach; ?>

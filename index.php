@@ -5,7 +5,6 @@ require_once __DIR__ . '/includes/auth.php';
 
 $pageTitle = 'Home';
 $pageClass = 'page-home';
-$counts = site_counts();
 $rating = ['total' => 0, 'avg' => 0];
 $latestUpdates = [];
 $keptPhotos = [];
@@ -20,79 +19,73 @@ if (db_available()) {
 
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="ig-profile">
-  <div class="ig-profile-top">
-    <div class="ig-avatar">
-      <img src="<?= e(logo_url()) ?>" alt="<?= e(SITE_NAME) ?> logo">
-    </div>
-    <div>
-      <p class="ig-username"><?= e(SITE_HANDLE) ?></p>
-      <div class="ig-stats">
-        <span><strong><?= (int) $counts['posts'] ?></strong> posts</span>
-        <span><strong><?= (int) $counts['reviews'] ?></strong> reviews</span>
-        <span><strong><?= e((string) $rating['avg']) ?></strong> rating</span>
-      </div>
-    </div>
-  </div>
-  <div class="ig-bio">
-    <h1><?= e(SITE_NAME) ?></h1>
-    <?php foreach (site_bio_lines() as $line): ?>
-      <p><?= e($line) ?></p>
-    <?php endforeach; ?>
-    <p class="muted">📍 <?= e(OWNER_LOCATION) ?></p>
-  </div>
-  <div class="ig-actions">
-    <a class="btn btn-primary" href="<?= e(base_url('updates.php')) ?>">See updates</a>
-    <a class="btn btn-ghost" href="<?= e(INSTAGRAM_URL) ?>" target="_blank" rel="noopener">Follow</a>
+<section class="hero">
+  <img class="hero-logo" src="<?= e(logo_url()) ?>" alt="<?= e(SITE_NAME) ?> logo">
+  <p class="eyebrow">The Cake Parlour team · <?= e(OWNER_LOCATION) ?></p>
+  <h1><?= e(SITE_NAME) ?></h1>
+  <p class="hero-tagline"><?= e(SITE_TAGLINE) ?></p>
+  <?php if ((int) $rating['total'] > 0): ?>
+    <p class="hero-rating"><?= e((string) $rating['avg']) ?> average from <?= (int) $rating['total'] ?> customer review<?= (int) $rating['total'] === 1 ? '' : 's' ?></p>
+  <?php endif; ?>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="<?= e(wa_link(OWNER_WHATSAPP, order_whatsapp_intro())) ?>" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <a class="btn btn-ghost" href="<?= e(base_url('updates.php')) ?>">See today’s bakes</a>
+    <a class="btn btn-ghost" href="<?= e(base_url('gallery.php')) ?>">View gallery</a>
   </div>
 </section>
 
-<section class="stories" aria-label="Highlights">
-  <a class="story" href="<?= e(base_url('updates.php')) ?>">
-    <span class="story-ring"><span>🍰</span></span>
-    Updates
+<section class="quick-links" aria-label="Bakery pages">
+  <a class="quick-card" href="<?= e(base_url('updates.php')) ?>">
+    <strong>Today’s bakes</strong>
+    <span>Fresh cakes</span>
   </a>
-  <a class="story" href="<?= e(base_url('gallery.php')) ?>">
-    <span class="story-ring"><span>📷</span></span>
-    Gallery
+  <a class="quick-card" href="<?= e(base_url('gallery.php')) ?>">
+    <strong>Gallery</strong>
+    <span>Customer cakes</span>
   </a>
-  <a class="story" href="<?= e(base_url('reviews.php')) ?>">
-    <span class="story-ring"><span>★</span></span>
-    Reviews
+  <a class="quick-card" href="<?= e(base_url('reviews.php')) ?>">
+    <strong>Reviews</strong>
+    <span>Customer feedback</span>
   </a>
-  <a class="story" href="<?= e(base_url('contact.php')) ?>">
-    <span class="story-ring"><span>💬</span></span>
-    Contact
-  </a>
-  <a class="story" href="<?= e(INSTAGRAM_URL) ?>" target="_blank" rel="noopener">
-    <span class="story-ring"><img src="<?= e(logo_url()) ?>" alt=""></span>
-    Instagram
+  <a class="quick-card" href="<?= e(base_url('contact.php')) ?>">
+    <strong>Contact</strong>
+    <span>Call or message</span>
   </a>
 </section>
 
 <?php if ($latestUpdates): ?>
-  <section class="ig-feed">
-    <?php foreach ($latestUpdates as $item): ?>
-      <?php
-        $photoStmt->execute([(int) $item['id']]);
-        $photos = $photoStmt->fetchAll();
-        require __DIR__ . '/includes/update_post.php';
-      ?>
-    <?php endforeach; ?>
+  <section class="section">
+    <div class="section-head">
+      <h2>Latest bakes</h2>
+    </div>
+    <div class="bake-list">
+      <?php foreach ($latestUpdates as $item): ?>
+        <?php
+          $photoStmt->execute([(int) $item['id']]);
+          $photos = $photoStmt->fetchAll();
+          require __DIR__ . '/includes/update_post.php';
+        ?>
+      <?php endforeach; ?>
+    </div>
   </section>
 <?php endif; ?>
 
-<div class="ig-grid-head"><span>Gallery</span></div>
-<?php if (!$keptPhotos): ?>
-  <div class="empty"><?= e(GALLERY_HOME_EMPTY) ?></div>
-<?php else: ?>
-  <div class="gallery-grid">
-    <?php foreach ($keptPhotos as $photo): ?>
-      <figure class="gallery-item">
-        <img src="<?= e(base_url($photo['image_path'])) ?>" alt="<?= e($photo['caption'] ?: GALLERY_PHOTO_ALT) ?>">
-        <figcaption><?= e($photo['caption'] ?: $photo['name']) ?></figcaption>
-      </figure>
-    <?php endforeach; ?>
+<section class="section">
+  <div class="section-head">
+    <h2>Customer gallery</h2>
+    <p>Photos of cakes shared by customers.</p>
   </div>
-<?php endif; ?>
+  <?php if (!$keptPhotos): ?>
+    <div class="empty"><?= e(GALLERY_HOME_EMPTY) ?></div>
+  <?php else: ?>
+    <div class="gallery-grid">
+      <?php foreach ($keptPhotos as $photo): ?>
+        <figure class="gallery-item">
+          <img src="<?= e(base_url($photo['image_path'])) ?>" alt="<?= e($photo['caption'] ?: GALLERY_PHOTO_ALT) ?>">
+          <figcaption><?= e($photo['caption'] ?: $photo['name']) ?></figcaption>
+        </figure>
+      <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
+</section>
 <?php require __DIR__ . '/includes/footer.php'; ?>

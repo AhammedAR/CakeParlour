@@ -8,18 +8,18 @@ $updates = db()->query('SELECT * FROM updates ORDER BY update_date DESC, update_
 $photoStmt = db()->prepare('SELECT * FROM update_photos WHERE update_id = ? ORDER BY sort_order ASC, id ASC');
 
 $pageTitle = 'Updates';
-$pageClass = 'page-feed';
+$pageClass = 'page-updates';
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="section-head">
   <h1>Updates</h1>
-  <p>Fresh drops from the kitchen. Tap Order Now to send your details on WhatsApp.</p>
+  <p>Fresh cakes available now</p>
 </section>
 
 <?php if (!$updates): ?>
-  <div class="empty">No updates have been posted yet. Follow Instagram or check back soon.</div>
+  <div class="empty">No new updates.</div>
 <?php else: ?>
-  <section class="ig-feed">
+  <section class="bake-list">
     <?php foreach ($updates as $item): ?>
       <?php
         $photoStmt->execute([(int) $item['id']]);

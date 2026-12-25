@@ -3,9 +3,15 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/brand.php';
 
+$httpHost = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+$isLocalHost = $httpHost === 'localhost'
+    || $httpHost === '127.0.0.1'
+    || str_starts_with($httpHost, 'localhost:')
+    || str_starts_with($httpHost, '127.0.0.1:');
+
 $localConfig = [];
 $localConfigFile = __DIR__ . '/config.local.php';
-if (is_file($localConfigFile)) {
+if (!$isLocalHost && is_file($localConfigFile)) {
     $loaded = require $localConfigFile;
     if (is_array($loaded)) {
         $localConfig = $loaded;

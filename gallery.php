@@ -34,12 +34,12 @@ if ($user) {
 
 $momentOpen = $errors !== [];
 $pageTitle = GALLERY_TITLE;
-$pageClass = 'page-grid';
+$pageClass = 'page-gallery';
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="section-head">
   <h1><?= e(GALLERY_TITLE) ?></h1>
-  <p><?= e(GALLERY_INTRO) ?></p>
+  <p>Customer cake photos</p>
 </section>
 
 <div class="moment-share">
@@ -74,7 +74,7 @@ require __DIR__ . '/includes/header.php';
     <?php else: ?>
       <div class="panel wide">
         <h2><?= e(GALLERY_SHARE_TITLE) ?></h2>
-        <p class="lead"><?= e(GALLERY_SHARE_LEAD) ?></p>
+        <p class="lead">Log in to share a photo.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="<?= e(base_url('login.php?next=gallery.php')) ?>">Log in</a>
           <a class="btn btn-ghost" href="<?= e(base_url('register.php')) ?>">Create account</a>
@@ -84,7 +84,7 @@ require __DIR__ . '/includes/header.php';
   </div>
 </div>
 
-<div class="ig-grid-head"><span>Posts</span></div>
+<div class="section-head"><h2>Customer cakes</h2></div>
 <?php if (!$photos): ?>
   <div class="empty"><?= e(GALLERY_EMPTY) ?></div>
 <?php else: ?>
@@ -101,7 +101,7 @@ require __DIR__ . '/includes/header.php';
 <?php endif; ?>
 
 <?php if ($myPhotos): ?>
-  <div class="ig-grid-head"><span>Your posts</span></div>
+  <div class="section-head"><h2>Your photos</h2></div>
   <div class="gallery-grid">
     <?php foreach ($myPhotos as $photo): ?>
       <figure class="gallery-item">

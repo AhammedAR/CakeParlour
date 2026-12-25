@@ -19,6 +19,7 @@ declare(strict_types=1);
 define('SITE_NAME', 'The Cake Parlour');
 define('SITE_HANDLE', 'the_cake_parlour._');
 define('SITE_TAGLINE', 'Self taught home baker · Kandy, Akurana');
+define('SITE_DESCRIPTION', 'Official website of The Cake Parlour, a home bakery in Kandy, Akurana. Order cakes, browse the gallery, and read customer reviews.');
 define('FOUNDER_NAME', 'Shameeha Shiyam');
 define('SITE_BIO', "Founder Shameeha Shiyam\nSelf taught home baker 🍰\nWe Do Deliver 🚚 | pickup");
 
@@ -28,7 +29,7 @@ define('INSTAGRAM_HANDLE', 'the_cake_parlour._');
 define('INSTAGRAM_URL', 'https://www.instagram.com/the_cake_parlour._/');
 define('INSTAGRAM_LINK_LABEL', 'Instagram');
 
-define('OWNER_WHATSAPP', '94752976921');
+define('OWNER_WHATSAPP', '0773263067');
 define('OWNER_PHONE_PRIMARY', '0773263067');
 define('OWNER_PHONE_SECONDARY', '0762121206');
 define('OWNER_LOCATION', 'Kandy, Akurana');
@@ -41,11 +42,11 @@ define('OWNER_ROLE', 'baker');
 define('BUSINESS_TYPE', 'bakery');
 
 define('GALLERY_TITLE', 'Gallery');
-define('GALLERY_INTRO', 'Browse cakes shared by customers. Sign in to post a photo of your own order.');
-define('GALLERY_MOMENT_BUTTON', 'Our moment');
-define('GALLERY_FORM_TITLE', 'New post');
+define('GALLERY_INTRO', 'Customer cake photos.');
+define('GALLERY_MOMENT_BUTTON', 'Share your cake');
+define('GALLERY_FORM_TITLE', 'Share a cake photo');
 define('GALLERY_SHARE_TITLE', 'Share your cake');
-define('GALLERY_SHARE_LEAD', 'Anyone can view the gallery. Log in or create an account to post a photo.');
+define('GALLERY_SHARE_LEAD', 'Log in to post a photo.');
 define('GALLERY_CAPTION_PLACEHOLDER', 'Chocolate birthday cake');
 define('GALLERY_PHOTO_ALT', 'Customer cake photo');
 define('GALLERY_OWN_PHOTO_ALT', 'Your cake photo');

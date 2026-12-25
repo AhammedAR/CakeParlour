@@ -36,7 +36,9 @@ require __DIR__ . '/includes/header.php';
 ?>
 <section class="section-head">
   <h1>Reviews</h1>
-  <p><?= e((string) $rating['avg']) ?> average from <?= (int) $rating['total'] ?> review<?= (int) $rating['total'] === 1 ? '' : 's' ?>. Anyone can read them. Sign in to post yours.</p>
+  <?php if ((int) $rating['total'] > 0): ?>
+    <p><?= e((string) $rating['avg']) ?> from <?= (int) $rating['total'] ?> review<?= (int) $rating['total'] === 1 ? '' : 's' ?></p>
+  <?php endif; ?>
 </section>
 
 <?php if ($user): ?>
@@ -61,7 +63,7 @@ require __DIR__ . '/includes/header.php';
 <?php else: ?>
   <div class="panel wide">
     <h2>Leave a review</h2>
-    <p class="lead">Anyone can read customer reviews. Log in or create an account to post one.</p>
+    <p class="lead">Log in to post a review.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="<?= e(base_url('login.php?next=reviews.php')) ?>">Log in</a>
       <a class="btn btn-ghost" href="<?= e(base_url('register.php')) ?>">Create account</a>
@@ -76,7 +78,7 @@ require __DIR__ . '/includes/header.php';
     <div class="review-list">
       <?php foreach ($reviews as $review): ?>
         <article class="review-card">
-          <span class="mini-avatar"><span><?= e(initials($review['name'])) ?></span></span>
+          <span class="mini-avatar"><?= e(initials($review['name'])) ?></span>
           <div>
             <h3><?= e($review['name']) ?></h3>
             <?= stars_html((int) $review['rating']) ?>

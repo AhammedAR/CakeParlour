@@ -1,23 +1,22 @@
-    </main>
-  </div>
+  </main>
 
-  <nav class="ig-tabbar" aria-label="Primary">
-    <?php
-      $tabs = [
-          'index.php' => ['label' => 'Home', 'icon' => 'home'],
-          'gallery.php' => ['label' => 'Gallery', 'icon' => 'grid'],
-          'updates.php' => ['label' => 'Updates', 'icon' => 'plus'],
-          'reviews.php' => ['label' => 'Reviews', 'icon' => 'heart'],
-          'contact.php' => ['label' => 'Contact', 'icon' => 'chat'],
-      ];
-      foreach ($tabs as $file => $item):
-    ?>
-      <a class="<?= current_page() === $file ? 'active' : '' ?>" href="<?= e(base_url($file)) ?>">
-        <?= nav_icon($item['icon']) ?>
-        <span><?= e($item['label']) ?></span>
-      </a>
-    <?php endforeach; ?>
-  </nav>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <strong><?= e(SITE_NAME) ?></strong>
+        <p><?= e(SITE_TAGLINE) ?></p>
+        <p>Official Cake Parlour website.</p>
+      </div>
+      <div>
+        <p><?= e(format_display_phone(OWNER_PHONE_PRIMARY)) ?></p>
+        <?php if (OWNER_PHONE_SECONDARY !== ''): ?>
+          <p><?= e(format_display_phone(OWNER_PHONE_SECONDARY)) ?></p>
+        <?php endif; ?>
+        <p><?= e(OWNER_LOCATION) ?></p>
+        <p><a href="<?= e(INSTAGRAM_URL) ?>" target="_blank" rel="noopener noreferrer"><?= e(instagram_tag()) ?> on Instagram</a></p>
+      </div>
+    </div>
+  </footer>
 
   <script>
     window.SITE = {

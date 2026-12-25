@@ -32,7 +32,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 <section class="section-head">
   <h1>Contact</h1>
-  <p><?= e(CONTACT_INTRO) ?></p>
+  <p>Orders and enquiries</p>
 </section>
 
 <div class="contact-list">

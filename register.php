@@ -55,7 +55,7 @@ require __DIR__ . '/includes/header.php';
   <form class="auth-card" method="post">
     <img class="auth-logo" src="<?= e(logo_url()) ?>" alt="<?= e(SITE_NAME) ?>">
     <h1>Create your account</h1>
-    <p class="lead">Create an account to post reviews, share gallery photos, and open Updates.</p>
+    <p class="lead">Create an account to order and share.</p>
     <?php foreach ($errors as $error): ?>
       <div class="flash flash-error"><?= e($error) ?></div>
     <?php endforeach; ?>
