@@ -92,7 +92,7 @@ require __DIR__ . '/includes/header.php';
     <?php foreach ($photos as $photo): ?>
       <figure class="gallery-item">
         <a href="<?= e(base_url($photo['image_path'])) ?>" data-lightbox data-caption="<?= e($photo['caption'] ?: $photo['name']) ?>">
-          <img src="<?= e(base_url($photo['image_path'])) ?>" alt="<?= e($photo['caption'] ?: GALLERY_PHOTO_ALT) ?>">
+          <img src="<?= e(base_url($photo['image_path'])) ?>" alt="<?= e($photo['caption'] ?: GALLERY_PHOTO_ALT) ?>" loading="lazy" decoding="async">
         </a>
         <figcaption><?= e($photo['caption'] ?: $photo['name']) ?></figcaption>
       </figure>

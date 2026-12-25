@@ -73,7 +73,7 @@ require __DIR__ . '/includes/header.php';
 <section class="section">
   <div class="section-head">
     <h2>Customer gallery</h2>
-    <p>Photos of cakes shared by customers.</p>
+    <p>Recent customer cakes</p>
   </div>
   <?php if (!$keptPhotos): ?>
     <div class="empty"><?= e(GALLERY_HOME_EMPTY) ?></div>
@@ -81,11 +81,20 @@ require __DIR__ . '/includes/header.php';
     <div class="gallery-grid">
       <?php foreach ($keptPhotos as $photo): ?>
         <figure class="gallery-item">
-          <img src="<?= e(base_url($photo['image_path'])) ?>" alt="<?= e($photo['caption'] ?: GALLERY_PHOTO_ALT) ?>">
+          <a href="<?= e(base_url($photo['image_path'])) ?>" data-lightbox data-caption="<?= e($photo['caption'] ?: $photo['name']) ?>">
+            <img src="<?= e(base_url($photo['image_path'])) ?>" alt="<?= e($photo['caption'] ?: GALLERY_PHOTO_ALT) ?>" loading="lazy" decoding="async">
+          </a>
           <figcaption><?= e($photo['caption'] ?: $photo['name']) ?></figcaption>
         </figure>
       <?php endforeach; ?>
     </div>
   <?php endif; ?>
 </section>
+
+<div class="lightbox" id="lightbox" hidden>
+  <div>
+    <img alt="Gallery photo">
+    <p></p>
+  </div>
+</div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

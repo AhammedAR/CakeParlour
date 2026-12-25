@@ -175,13 +175,24 @@
     document.querySelectorAll('[data-lightbox]').forEach(function (link) {
       link.addEventListener('click', function (event) {
         event.preventDefault();
-        lightbox.querySelector('img').src = link.getAttribute('href');
-        lightbox.querySelector('p').textContent = link.getAttribute('data-caption') || '';
+        const image = lightbox.querySelector('img');
+        const source = link.getAttribute('href');
+        image.alt = link.getAttribute('data-caption') || 'Gallery photo';
+        lightbox.querySelector('p').textContent = image.alt;
+        image.src = source;
         lightbox.hidden = false;
+        document.body.classList.add('modal-open');
       });
     });
     lightbox.addEventListener('click', function () {
       lightbox.hidden = true;
+      document.body.classList.remove('modal-open');
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !lightbox.hidden) {
+        lightbox.hidden = true;
+        document.body.classList.remove('modal-open');
+      }
     });
   }
 
