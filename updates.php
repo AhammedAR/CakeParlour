@@ -11,6 +11,9 @@ $pageTitle = 'Updates';
 $pageClass = 'page-updates';
 require __DIR__ . '/includes/header.php';
 ?>
+<?php if (isset($_GET['caught']) && $_GET['caught'] === '1'): ?>
+  <div class="flash flash-success caught-message" role="status">Congratulations! You caught the cake.</div>
+<?php endif; ?>
 <section class="section-head">
   <h1>Updates</h1>
   <p>Fresh cakes available now</p>

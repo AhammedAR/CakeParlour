@@ -18,6 +18,11 @@
     </div>
   </footer>
 
+  <button class="catch-cake" type="button" data-order-url="<?= e(base_url('updates.php')) ?>" aria-label="Catch the cake">
+    <span class="catch-cake-copy">Catch me</span>
+    <span class="catch-cake-emoji" aria-hidden="true">🎂</span>
+  </button>
+
   <script>
     window.SITE = {
       name: <?= json_encode(SITE_NAME, JSON_UNESCAPED_UNICODE) ?>,

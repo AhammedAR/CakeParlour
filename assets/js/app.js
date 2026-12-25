@@ -1,4 +1,28 @@
 (function () {
+  const catchCake = document.querySelector('.catch-cake');
+
+  if (catchCake) {
+    catchCake.addEventListener('click', function () {
+      const distanceToBottom =
+        document.documentElement.scrollHeight -
+        (window.scrollY + window.innerHeight);
+
+      if (distanceToBottom <= 100) {
+        const orderUrl = catchCake.getAttribute('data-order-url');
+        window.location.href = orderUrl + (orderUrl.includes('?') ? '&' : '?') + 'caught=1';
+        return;
+      }
+
+      catchCake.classList.remove('chasing');
+      void catchCake.offsetWidth;
+      catchCake.classList.add('chasing');
+      window.scrollBy({
+        top: Math.max(window.innerHeight * 0.75, 420),
+        behavior: 'smooth'
+      });
+    });
+  }
+
   const menuToggle = document.querySelector('.menu-toggle');
   const siteNav = document.getElementById('site-navigation');
 

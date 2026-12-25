@@ -551,6 +551,78 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(255,
   margin-bottom: 8px;
 }
 
+.catch-cake {
+  position: fixed;
+  right: 8px;
+  bottom: 18px;
+  z-index: 35;
+  width: 76px;
+  min-height: 58px;
+  padding: 4px 2px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: catch-cake-vibrate 1.25s ease-in-out infinite;
+}
+.catch-cake-copy {
+  min-width: 68px;
+  padding: 3px 6px;
+  border: 1px solid #e5cad2;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 12px rgba(95, 68, 75, 0.12);
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.catch-cake-emoji {
+  display: block;
+  font-size: 2rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 5px rgba(95, 68, 75, 0.16));
+  transform-origin: center bottom;
+}
+.catch-cake:hover,
+.catch-cake:focus-visible {
+  animation-play-state: paused;
+  outline: none;
+}
+.catch-cake:focus-visible .catch-cake-copy {
+  outline: 3px solid rgba(214, 107, 141, 0.22);
+}
+.catch-cake.chasing .catch-cake-emoji {
+  animation: catch-cake-chase 460ms ease-in-out;
+}
+.caught-message {
+  margin-bottom: 16px;
+  text-align: center;
+  border: 1px solid #b7dfc5;
+  border-radius: 14px;
+  font-size: 1rem;
+}
+
+@keyframes catch-cake-vibrate {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  12% { transform: translate(-1.5px, 1px) rotate(-2deg); }
+  24% { transform: translate(1.5px, -1px) rotate(2deg); }
+  36% { transform: translate(-1px, -1px) rotate(-1deg); }
+  48% { transform: translate(1px, 1px) rotate(1deg); }
+  60%, 88% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes catch-cake-chase {
+  0% { transform: translateX(0) rotate(0deg) scale(1); }
+  35% { transform: translateX(-7px) rotate(-8deg) scale(1.08); }
+  70% { transform: translateX(5px) rotate(6deg) scale(0.96); }
+  100% { transform: translateX(0) rotate(0deg) scale(1); }
+}
+
 @media (min-width: 768px) {
   .site-nav {
     display: flex;
