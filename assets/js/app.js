@@ -2,6 +2,34 @@
   const catchCake = document.querySelector('.catch-cake');
 
   if (catchCake) {
+    catchCake.classList.add('cake-preparing');
+
+    window.setTimeout(function () {
+      const logo = document.querySelector('.site-brand img');
+      if (!logo) {
+        catchCake.classList.remove('cake-preparing');
+        catchCake.classList.add('cake-landed');
+        return;
+      }
+
+      const logoRect = logo.getBoundingClientRect();
+      const cakeRect = catchCake.getBoundingClientRect();
+      const startX = logoRect.left + (logoRect.width / 2);
+      const startY = logoRect.top + (logoRect.height / 2);
+      const targetX = cakeRect.left + (cakeRect.width / 2);
+      const targetY = cakeRect.top + (cakeRect.height / 2);
+
+      catchCake.style.setProperty('--cake-drop-x', (startX - targetX) + 'px');
+      catchCake.style.setProperty('--cake-drop-y', (startY - targetY) + 'px');
+      catchCake.classList.remove('cake-preparing');
+      catchCake.classList.add('cake-entering');
+
+      window.setTimeout(function () {
+        catchCake.classList.remove('cake-entering');
+        catchCake.classList.add('cake-landed');
+      }, 950);
+    }, 1500);
+
     catchCake.addEventListener('click', function () {
       const distanceToBottom =
         document.documentElement.scrollHeight -

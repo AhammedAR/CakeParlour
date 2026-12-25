@@ -568,6 +568,18 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(255,
   color: var(--ink);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  opacity: 1;
+}
+.catch-cake.cake-preparing {
+  opacity: 0;
+  pointer-events: none;
+}
+.catch-cake.cake-entering {
+  opacity: 1;
+  pointer-events: none;
+  animation: catch-cake-fall 900ms cubic-bezier(0.22, 0.75, 0.32, 1) both;
+}
+.catch-cake.cake-landed {
   animation: catch-cake-vibrate 1.25s ease-in-out infinite;
 }
 .catch-cake-copy {
@@ -616,11 +628,41 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(255,
   48% { transform: translate(1px, 1px) rotate(1deg); }
   60%, 88% { transform: translate(0, 0) rotate(0deg); }
 }
+@keyframes catch-cake-fall {
+  0% {
+    transform: translate(var(--cake-drop-x), var(--cake-drop-y)) rotate(-12deg) scale(0.58);
+  }
+  58% {
+    transform: translate(0, 0) rotate(4deg) scale(1.04);
+  }
+  72% {
+    transform: translate(0, -5px) rotate(-3deg) scale(0.98);
+  }
+  86% {
+    transform: translate(0, 2px) rotate(2deg) scale(1.01);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
 @keyframes catch-cake-chase {
   0% { transform: translateX(0) rotate(0deg) scale(1); }
   35% { transform: translateX(-7px) rotate(-8deg) scale(1.08); }
   70% { transform: translateX(5px) rotate(6deg) scale(0.96); }
   100% { transform: translateX(0) rotate(0deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catch-cake.cake-entering {
+    animation: none;
+  }
+  .catch-cake.cake-landed {
+    animation: none;
+  }
+  .catch-cake.cake-entering,
+  .catch-cake.cake-landed {
+    opacity: 1;
+  }
 }
 
 @media (min-width: 768px) {
