@@ -210,7 +210,7 @@
       panel.hidden = !open;
       document.querySelectorAll('[data-expand-panel="' + panelId + '"]').forEach(function (toggle) {
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        const icon = toggle.querySelector('.moment-toggle-icon');
+        const icon = toggle.querySelector('.share-toggle-icon');
         if (icon) {
           icon.textContent = open ? '−' : '+';
         }

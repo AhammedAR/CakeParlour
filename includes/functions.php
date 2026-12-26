@@ -187,11 +187,6 @@ function order_whatsapp_intro(): string
     return 'Hi ' . SITE_NAME . ', I would like to place an order.';
 }
 
-function instagram_tag(): string
-{
-    return '@' . INSTAGRAM_HANDLE;
-}
-
 function money_lkr(float|string $amount): string
 {
     return 'Rs. ' . number_format((float) $amount, 2);

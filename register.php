@@ -43,35 +43,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute([$name, $normalized, password_hash($password, PASSWORD_DEFAULT)]);
         $user = ['id' => (int) db()->lastInsertId()];
         login_user($user);
-        flash('success', 'Welcome to ' . SITE_NAME . '. Your account is ready.');
+        flash('success', 'Welcome to ' . SITE_NAME . '. Your bakery account is ready.');
         redirect('updates.php');
     }
 }
 
 $pageTitle = 'Create account';
+$pageRobots = 'noindex,follow';
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="auth-shell">
-  <form class="auth-card" method="post">
+  <form class="auth-card" method="post" autocomplete="on">
     <img class="auth-logo" src="<?= e(logo_url()) ?>" alt="<?= e(SITE_NAME) ?>">
+    <p class="eyebrow">Bakery customer account</p>
     <h1>Create your account</h1>
-    <p class="lead">Create an account to order and share.</p>
+    <p class="lead">Create a Cake Parlour account to order cakes, share a photo, or leave a review.</p>
+    <p class="account-notice"><?= e(ACCOUNT_NOTICE) ?></p>
     <?php foreach ($errors as $error): ?>
       <div class="flash flash-error"><?= e($error) ?></div>
     <?php endforeach; ?>
     <?= csrf_field() ?>
     <label for="name">Name</label>
-    <input id="name" name="name" value="<?= e($name) ?>" required>
+    <input id="name" name="name" value="<?= e($name) ?>" autocomplete="name" required>
     <label for="whatsapp">WhatsApp number</label>
-    <input id="whatsapp" name="whatsapp" value="<?= e($whatsapp) ?>" placeholder="0771234567" required>
-    <label for="password">Password</label>
-    <input id="password" type="password" name="password" required>
+    <input id="whatsapp" name="whatsapp" value="<?= e($whatsapp) ?>" placeholder="0771234567" inputmode="tel" autocomplete="tel" required>
+    <label for="password">Cake Parlour password</label>
+    <input id="password" type="password" name="password" autocomplete="new-password" required>
     <label for="confirm_password">Confirm password</label>
-    <input id="confirm_password" type="password" name="confirm_password" required>
+    <input id="confirm_password" type="password" name="confirm_password" autocomplete="new-password" required>
     <div class="hero-actions">
       <button class="btn btn-primary" type="submit">Create account</button>
       <a class="btn btn-ghost" href="<?= e(base_url('login.php')) ?>">I already have an account</a>
     </div>
+    <p class="auth-help"><a href="<?= e(base_url('privacy.php')) ?>">How customer details are used</a></p>
   </form>
 </section>
 <?php require __DIR__ . '/includes/footer.php'; ?>

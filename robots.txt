@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /AdmintheCakeParlour.php
+Disallow: /install.php
+Disallow: /config/
+Disallow: /includes/
+Disallow: /sql/

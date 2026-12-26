@@ -43,9 +43,9 @@ if (!is_admin()) {
     <body class="admin-body admin-login">
       <form class="auth-card" method="post">
         <img class="auth-logo" src="<?= e(logo_url()) ?>" alt="<?= e(SITE_NAME) ?>">
-        <p class="eyebrow">Hidden admin page</p>
+        <p class="eyebrow">Bakery owner login</p>
         <h1><?= e(SITE_NAME) ?></h1>
-        <p class="lead">Owner access only.</p>
+        <p class="lead">This page is for the bakery owner to manage cakes, photos, and reviews.</p>
         <?php if ($loginError): ?><div class="flash flash-error"><?= e($loginError) ?></div><?php endif; ?>
         <?= csrf_field() ?>
         <input type="hidden" name="action" value="admin_login">

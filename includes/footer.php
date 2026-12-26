@@ -5,7 +5,7 @@
       <div>
         <strong><?= e(SITE_NAME) ?></strong>
         <p><?= e(SITE_TAGLINE) ?></p>
-        <p>Official Cake Parlour website.</p>
+        <p>Official website of this home bakery. Cake orders are taken on WhatsApp or through a Cake Parlour customer account.</p>
       </div>
       <div>
         <p><?= e(format_display_phone(OWNER_PHONE_PRIMARY)) ?></p>
@@ -13,7 +13,13 @@
           <p><?= e(format_display_phone(OWNER_PHONE_SECONDARY)) ?></p>
         <?php endif; ?>
         <p><?= e(OWNER_LOCATION) ?></p>
-        <p><a href="<?= e(INSTAGRAM_URL) ?>" target="_blank" rel="noopener noreferrer"><?= e(instagram_tag()) ?> on Instagram</a></p>
+        <p>Founder: <?= e(FOUNDER_NAME) ?></p>
+      </div>
+      <div class="site-footer-links">
+        <p><a href="<?= e(base_url('about.php')) ?>">About the bakery</a></p>
+        <p><a href="<?= e(base_url('updates.php')) ?>">Today’s bakes</a></p>
+        <p><a href="<?= e(base_url('privacy.php')) ?>">Privacy</a></p>
+        <p><a href="<?= e(wa_link(OWNER_WHATSAPP, order_whatsapp_intro())) ?>" target="_blank" rel="noopener">Order on WhatsApp</a></p>
       </div>
     </div>
   </footer>

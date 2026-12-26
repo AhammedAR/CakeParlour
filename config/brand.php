@@ -6,7 +6,7 @@ declare(strict_types=1);
  * For the next project, change only this file and replace the logo image.
  *
  * 1. Logo: replace assets/img/logo.jpg  (or change LOGO_PATH)
- * 2. Brand name: SITE_NAME, SITE_HANDLE, INSTAGRAM_*
+ * 2. Brand name: SITE_NAME
  * 3. WhatsApp: OWNER_WHATSAPP
  * 4. Contact details: phones, location, founder, bio
  * 5. Product wording: PRODUCT_NOUN, OWNER_ROLE, gallery / review copy
@@ -17,17 +17,14 @@ declare(strict_types=1);
  */
 
 define('SITE_NAME', 'The Cake Parlour');
-define('SITE_HANDLE', 'the_cake_parlour._');
 define('SITE_TAGLINE', 'Self taught home baker · Kandy, Akurana');
 define('SITE_DESCRIPTION', 'Official website of The Cake Parlour, a home bakery in Kandy, Akurana. Order cakes, browse the gallery, and read customer reviews.');
 define('FOUNDER_NAME', 'Shameeha Shiyam');
-define('SITE_BIO', "Founder Shameeha Shiyam\nSelf taught home baker 🍰\nWe Do Deliver 🚚 | pickup");
+define('SITE_BIO', "Founder Shameeha Shiyam\nSelf taught home baker\nDelivery and pickup in Akurana");
+define('ABOUT_INTRO', 'The Cake Parlour is a home bakery in Kandy, Akurana. Shameeha Shiyam bakes cakes for birthdays, family orders, delivery, and pickup.');
+define('ABOUT_STORY', 'Customers can browse today’s bakes, view the gallery, read reviews, and place an order on WhatsApp. A free bakery account is only used to save a name and WhatsApp number for orders, gallery photos, and reviews.');
 
 define('LOGO_PATH', 'assets/img/logo.jpg');
-
-define('INSTAGRAM_HANDLE', 'the_cake_parlour._');
-define('INSTAGRAM_URL', 'https://www.instagram.com/the_cake_parlour._/');
-define('INSTAGRAM_LINK_LABEL', 'Instagram');
 
 define('OWNER_WHATSAPP', '0773263067');
 define('OWNER_PHONE_PRIMARY', '0773263067');
@@ -43,7 +40,7 @@ define('BUSINESS_TYPE', 'bakery');
 
 define('GALLERY_TITLE', 'Gallery');
 define('GALLERY_INTRO', 'Customer cake photos.');
-define('GALLERY_MOMENT_BUTTON', 'Share your cake');
+define('GALLERY_SHARE_BUTTON', 'Share your cake');
 define('GALLERY_FORM_TITLE', 'Share a cake photo');
 define('GALLERY_SHARE_TITLE', 'Share your cake');
 define('GALLERY_SHARE_LEAD', 'Log in to post a photo.');
@@ -63,3 +60,4 @@ define('CONTACT_CALL_HEADING', 'Call the baker');
 define('CONTACT_SENT_FLASH', 'Thank you. Your message was sent to the baker.');
 define('SETUP_LEAD', 'This creates the MySQL database and tables used by the bakery website.');
 define('TASTE_UPDATE_LINE', 'A new bake just dropped. See the photos and order here:');
+define('ACCOUNT_NOTICE', 'This is the official Cake Parlour bakery website. A customer account uses your name, WhatsApp number, and a Cake Parlour password for orders, photos, and reviews.');

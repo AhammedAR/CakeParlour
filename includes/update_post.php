@@ -6,6 +6,8 @@ declare(strict_types=1);
 /** @var array|null $user */
 $when = date('d M Y', strtotime($item['update_date'])) . ' · ' . date('g:i A', strtotime($item['update_time']));
 $photoCount = count($photos);
+$orderName = !empty($user['name']) ? (string) $user['name'] : '';
+$orderPhone = !empty($user['whatsapp']) ? format_display_phone((string) $user['whatsapp']) : '';
 ?>
 <article class="bake-card">
   <header class="bake-card-head">
@@ -40,35 +42,29 @@ $photoCount = count($photos);
     <span class="badge"><?= e($item['stock_note']) ?></span>
     <p class="muted"><?= e(SERVICE_NOTE) ?></p>
     <div class="bake-card-actions">
-      <?php if (!empty($user)): ?>
-        <button class="btn btn-primary" type="button" data-open-modal="order-<?= (int) $item['id'] ?>">Order Now</button>
-      <?php else: ?>
-        <a class="btn btn-primary" href="<?= e(base_url('login.php?next=updates.php')) ?>">Log in to order</a>
-      <?php endif; ?>
+      <button class="btn btn-primary" type="button" data-open-modal="order-<?= (int) $item['id'] ?>">Order Now</button>
       <a class="btn btn-ghost" href="<?= e(wa_link(OWNER_WHATSAPP, 'Hi ' . SITE_NAME . ', I would like to ask about ' . $item['product_name'])) ?>" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
 </article>
 
-<?php if (!empty($user)): ?>
-  <div class="modal" id="order-<?= (int) $item['id'] ?>" hidden>
-    <form class="modal-card order-form"
-          data-product="<?= e($item['product_name']) ?>"
-          data-price="<?= e(money_lkr($item['price'])) ?>"
-          data-when="<?= e($when) ?>">
-      <h2>Order <?= e($item['product_name']) ?></h2>
-      <p class="muted">We will open WhatsApp with your order ready to send.</p>
-      <p class="form-error" hidden></p>
-      <label>Name</label>
-      <input name="customer_name" value="<?= e($user['name']) ?>" required>
-      <label>Phone Number</label>
-      <input name="customer_phone" value="<?= e(format_display_phone($user['whatsapp'])) ?>" required>
-      <label>Delivery Address</label>
-      <textarea name="delivery_address" required placeholder="House, street, city"></textarea>
-      <div class="hero-actions">
-        <button class="btn btn-primary" type="submit">Send Order</button>
-        <button class="btn btn-ghost" type="button" data-close-modal>Cancel</button>
-      </div>
-    </form>
-  </div>
-<?php endif; ?>
+<div class="modal" id="order-<?= (int) $item['id'] ?>" hidden>
+  <form class="modal-card order-form"
+        data-product="<?= e($item['product_name']) ?>"
+        data-price="<?= e(money_lkr($item['price'])) ?>"
+        data-when="<?= e($when) ?>">
+    <h2>Order <?= e($item['product_name']) ?></h2>
+    <p class="muted">This bakery order form opens WhatsApp with your cake details ready to send.</p>
+    <p class="form-error" hidden></p>
+    <label>Name</label>
+    <input name="customer_name" value="<?= e($orderName) ?>" required>
+    <label>Phone Number</label>
+    <input name="customer_phone" value="<?= e($orderPhone) ?>" required>
+    <label>Delivery Address</label>
+    <textarea name="delivery_address" required placeholder="House, street, city"></textarea>
+    <div class="hero-actions">
+      <button class="btn btn-primary" type="submit">Send Order</button>
+      <button class="btn btn-ghost" type="button" data-close-modal>Cancel</button>
+    </div>
+  </form>
+</div>

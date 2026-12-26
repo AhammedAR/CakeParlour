@@ -63,7 +63,7 @@ require __DIR__ . '/includes/header.php';
 <?php else: ?>
   <div class="panel wide">
     <h2>Leave a review</h2>
-    <p class="lead">Log in to post a review.</p>
+    <p class="lead">Log in to a Cake Parlour customer account to post a review.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="<?= e(base_url('login.php?next=reviews.php')) ?>">Log in</a>
       <a class="btn btn-ghost" href="<?= e(base_url('register.php')) ?>">Create account</a>

@@ -32,30 +32,30 @@ if ($user) {
     $myPhotos = $mine->fetchAll();
 }
 
-$momentOpen = $errors !== [];
+$shareOpen = $errors !== [];
 $pageTitle = GALLERY_TITLE;
 $pageClass = 'page-gallery';
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="section-head">
   <h1><?= e(GALLERY_TITLE) ?></h1>
-  <p>Customer cake photos</p>
+  <p>Customer cake photos from <?= e(SITE_NAME) ?></p>
 </section>
 
-<div class="moment-share">
-  <div class="moment-toggle">
-    <span class="moment-toggle-copy">
-      <button class="moment-expand" type="button" data-expand-panel="moment-panel" aria-expanded="<?= $momentOpen ? 'true' : 'false' ?>" aria-controls="moment-panel">
-        <?= e(GALLERY_MOMENT_BUTTON) ?>
+<div class="share-box">
+  <div class="share-toggle">
+    <span class="share-toggle-copy">
+      <button class="share-expand" type="button" data-expand-panel="share-panel" aria-expanded="<?= $shareOpen ? 'true' : 'false' ?>" aria-controls="share-panel">
+        <?= e(GALLERY_SHARE_BUTTON) ?>
       </button>
-      <a class="moment-ig" href="<?= e(INSTAGRAM_URL) ?>" target="_blank" rel="noopener noreferrer"><?= e(instagram_tag()) ?></a>
+      <span class="share-note">Photos appear after the baker keeps them.</span>
     </span>
-    <button class="moment-expand-icon" type="button" data-expand-panel="moment-panel" aria-expanded="<?= $momentOpen ? 'true' : 'false' ?>" aria-controls="moment-panel" aria-label="<?= e(GALLERY_MOMENT_BUTTON) ?>">
-      <span class="moment-toggle-icon" aria-hidden="true"><?= $momentOpen ? '−' : '+' ?></span>
+    <button class="share-expand-icon" type="button" data-expand-panel="share-panel" aria-expanded="<?= $shareOpen ? 'true' : 'false' ?>" aria-controls="share-panel" aria-label="<?= e(GALLERY_SHARE_BUTTON) ?>">
+      <span class="share-toggle-icon" aria-hidden="true"><?= $shareOpen ? '−' : '+' ?></span>
     </button>
   </div>
 
-  <div class="moment-panel" id="moment-panel" <?= $momentOpen ? '' : 'hidden' ?>>
+  <div class="share-panel" id="share-panel" <?= $shareOpen ? '' : 'hidden' ?>>
     <?php if ($user): ?>
       <form class="panel wide" method="post" enctype="multipart/form-data">
         <h2><?= e(GALLERY_FORM_TITLE) ?></h2>
@@ -74,7 +74,7 @@ require __DIR__ . '/includes/header.php';
     <?php else: ?>
       <div class="panel wide">
         <h2><?= e(GALLERY_SHARE_TITLE) ?></h2>
-        <p class="lead">Log in to share a photo.</p>
+        <p class="lead">Log in to a Cake Parlour customer account to share a photo.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="<?= e(base_url('login.php?next=gallery.php')) ?>">Log in</a>
           <a class="btn btn-ghost" href="<?= e(base_url('register.php')) ?>">Create account</a>

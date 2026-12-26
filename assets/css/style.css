@@ -19,7 +19,7 @@ html, body { margin: 0; padding: 0; }
 body.site-body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--ink);
-  background: #fff;
+  background: var(--cream);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -28,10 +28,20 @@ img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; }
 h1, h2, h3 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-weight: 750;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
   margin: 0 0 8px;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
+}
+
+.site-trust {
+  background: var(--pink-deep);
+  color: #fff;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 7px 12px;
 }
 
 .site-header {
@@ -103,7 +113,6 @@ h1, h2, h3 {
   font-weight: 700;
   font-size: 0.92rem;
 }
-.header-instagram { color: var(--pink-deep); }
 .site-main {
   width: min(1080px, 100%);
   margin: 0 auto;
@@ -149,6 +158,7 @@ h1, h2, h3 {
 }
 .site-footer p { margin: 4px 0; color: var(--muted); line-height: 1.45; }
 .site-footer a { color: var(--pink-deep); font-weight: 700; }
+.site-footer-links p { margin: 6px 0; }
 
 .flash {
   margin: 0 0 12px;
@@ -345,8 +355,8 @@ h1, h2, h3 {
   font-weight: 600;
 }
 
-.moment-share { margin-bottom: 18px; }
-.moment-toggle {
+.share-box { margin-bottom: 18px; }
+.share-toggle {
   width: 100%;
   display: flex;
   align-items: center;
@@ -359,9 +369,9 @@ h1, h2, h3 {
   text-align: left;
   box-shadow: 0 8px 24px rgba(92, 70, 76, 0.05);
 }
-.moment-toggle-copy { display: grid; gap: 2px; }
-.moment-expand,
-.moment-expand-icon {
+.share-toggle-copy { display: grid; gap: 2px; }
+.share-expand,
+.share-expand-icon {
   border: 0;
   background: transparent;
   padding: 0;
@@ -369,19 +379,13 @@ h1, h2, h3 {
   text-align: left;
   color: inherit;
 }
-.moment-expand { font-size: 0.98rem; font-weight: 700; }
-.moment-ig {
+.share-expand { font-size: 0.98rem; font-weight: 700; }
+.share-note {
   color: var(--muted);
   font-size: 0.82rem;
   font-weight: 600;
-  width: fit-content;
 }
-.moment-ig:hover,
-.moment-ig:focus-visible {
-  color: var(--ink);
-  text-decoration: underline;
-}
-.moment-toggle-icon {
+.share-toggle-icon {
   width: 28px;
   height: 28px;
   display: grid;
@@ -392,9 +396,9 @@ h1, h2, h3 {
   font-weight: 700;
   line-height: 1;
 }
-.moment-panel { margin-top: 12px; }
-.moment-panel[hidden] { display: none; }
-.moment-panel .panel.wide { margin-bottom: 8px; }
+.share-panel { margin-top: 12px; }
+.share-panel[hidden] { display: none; }
+.share-panel .panel.wide { margin-bottom: 8px; }
 
 .page-pad { padding: 0; }
 .section { margin-top: 28px; }
@@ -447,6 +451,31 @@ h1, h2, h3 {
 }
 .auth-card h1 { text-align: center; font-size: 1.4rem; }
 .auth-card .lead { text-align: center; }
+.auth-card .eyebrow { display: block; text-align: center; }
+.account-notice {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  text-align: left;
+}
+.auth-help { margin: 14px 0 0; text-align: center; }
+.auth-help a { color: var(--pink-deep); font-weight: 700; }
+.about-card { margin: 0 auto; }
+.about-card p { line-height: 1.5; }
+.about-facts {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.about-home { text-align: center; }
+.about-home .hero-actions { justify-content: center; }
 label { display: block; font-weight: 700; margin: 12px 0 6px; font-size: 0.88rem; }
 input, textarea, select {
   width: 100%;
@@ -675,7 +704,7 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(255,
   .site-nav a.active { color: var(--pink-deep); }
   .site-main { padding: 28px 20px 40px; }
   .site-footer { padding-bottom: 32px; }
-  .site-footer-inner { grid-template-columns: 1.4fr 1fr; }
+  .site-footer-inner { grid-template-columns: 1.4fr 1fr 1fr; }
   .quick-links { grid-template-columns: repeat(4, 1fr); }
   .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .hero {

@@ -75,7 +75,7 @@ function logout_admin(): void
 
 function safe_next_page(?string $next): string
 {
-    $allowed = ['index.php', 'reviews.php', 'gallery.php', 'updates.php', 'contact.php'];
+    $allowed = ['index.php', 'reviews.php', 'gallery.php', 'updates.php', 'contact.php', 'about.php', 'privacy.php'];
     $next = basename((string) $next);
     return in_array($next, $allowed, true) ? $next : 'index.php';
 }

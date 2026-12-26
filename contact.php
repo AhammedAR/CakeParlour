@@ -54,7 +54,8 @@ require __DIR__ . '/includes/header.php';
     <h3>Find us</h3>
     <p><?= e(OWNER_LOCATION) ?></p>
     <p><?= e(SERVICE_NOTE) ?></p>
-    <a href="<?= e(INSTAGRAM_URL) ?>" target="_blank" rel="noopener"><?= e(instagram_tag()) ?></a>
+    <p>Founder: <?= e(FOUNDER_NAME) ?></p>
+    <a href="<?= e(base_url('about.php')) ?>">About the bakery</a>
   </article>
 </div>
 
